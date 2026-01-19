@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Customers</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <div class="admin-sidebar">
+      <h2>🎬 Admin Panel</h2>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/movies">Movies</a>
+      <a href="/admin/theaters">Theaters</a>
+      <a href="/admin/shows">Shows</a>
+      <a href="/admin/bookings">Bookings</a>
+      <a href="/admin/customers" class="active">Customers</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="admin-main">
+      <h1>Customers</h1>
+
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+        </tr>
+
+        <% if(customers.length> 0){ %>
+          <% customers.forEach(u=> { %>
+            <tr>
+              <td>
+                <%= u.name %>
+              </td>
+              <td>
+                <%= u.email %>
+              </td>
+              <td>
+                <%= u.phone %>
+              </td>
+            </tr>
+            <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="3">No customers found</td>
+                </tr>
+                <% } %>
+      </table>
+    </div>
+
+  </div>
+</body>
+
+</html>

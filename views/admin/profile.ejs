@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Profile - Movie Ticket</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        .profile-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .btn-update {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .btn-update:hover {
+            background: #b20710;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <!-- SIDEBAR -->
+        <div class="admin-sidebar">
+            <h2>🎬 Admin Panel</h2>
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/profile" class="active">Profile</a>
+            <a href="/admin/movies">Movies</a>
+            <a href="/admin/theaters">Theaters</a>
+            <a href="/admin/shows">Shows</a>
+            <a href="/admin/bookings">Bookings</a>
+            <a href="/admin/customers">Customers</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="admin-main">
+            <h1>My Profile</h1>
+
+            <div class="profile-container">
+                <form action="/admin/profile" method="POST">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" name="name" value="<%= user.name %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" name="email" value="<%= user.email %>" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" name="phone" value="<%= user.phone %>" required>
+                    </div>
+
+                    <button type="submit" class="btn-update">Update Profile</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add Screen</title>
+    <link rel="stylesheet" href="/css/admin.css">
+    <style>
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+
+        .btn-submit {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-wrapper">
+
+        <div class="admin-sidebar">
+            <h2>🎬 Admin Panel</h2>
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/profile">Profile</a>
+            <a href="/admin/movies">Movies</a>
+            <a href="/admin/theaters">Theaters</a>
+            <a href="/admin/screens" class="active">Screens</a>
+            <a href="/admin/shows">Shows</a>
+            <a href="/admin/bookings">Bookings</a>
+            <a href="/admin/customers">Customers</a>
+            <a href="/logout">Logout</a>
+        </div>
+
+        <div class="admin-main">
+            <h1>Add Screen</h1>
+
+            <form action="/admin/screens/add" method="POST" style="max-width: 500px;">
+
+                <div class="form-group">
+                    <label>Select Theater</label>
+                    <select name="theater" required>
+                        <option value="">-- Select Theater --</option>
+                        <% theaters.forEach(t=> { %>
+                            <option value="<%= t._id %>">
+                                <%= t.name %>
+                            </option>
+                            <% }) %>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Screen Name</label>
+                    <input type="text" name="name" placeholder="e.g. Screen 1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Total Seats</label>
+                    <input type="number" name="totalSeats" placeholder="e.g. 150" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Save Screen</button>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

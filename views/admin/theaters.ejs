@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Theaters</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <div class="admin-sidebar">
+      <h2>🎬 Admin Panel</h2>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/profile">Profile</a>
+      <a href="/admin/movies">Movies</a>
+      <a href="/admin/theaters" class="active">Theaters</a>
+      <a href="/admin/screens">Screens</a>
+      <a href="/admin/shows">Shows</a>
+      <a href="/admin/bookings">Bookings</a>
+      <a href="/admin/customers">Customers</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="admin-main">
+      <h1>Theaters</h1>
+
+      <a href="/admin/theaters/add" class="btn-add">➕ Add Theater</a>
+
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Location</th>
+          <th>Total Seats</th>
+          <th>Actions</th>
+        </tr>
+
+        <% if(theaters.length> 0){ %>
+          <% theaters.forEach(t=> { %>
+            <tr>
+              <td>
+                <%= t.name %>
+              </td>
+              <td>
+                <%= t.location %>
+              </td>
+              <td>
+                <%= t.totalSeats %>
+              </td>
+              <td>
+                <a href="/admin/theaters/edit/<%= t._id %>">✏️</a>
+                <a href="/admin/theaters/delete/<%= t._id %>" onclick="return confirm('Delete theater?')">🗑</a>
+              </td>
+            </tr>
+            <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4">No theaters found</td>
+                </tr>
+                <% } %>
+      </table>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

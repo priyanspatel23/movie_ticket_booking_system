@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Theater</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-wrapper">
+
+<div class="admin-sidebar">
+  <h2>🎬 Admin Panel</h2>
+  <a href="/admin/dashboard">Dashboard</a>
+  <a href="/admin/theaters" class="active">Theaters</a>
+  <a href="/logout">Logout</a>
+</div>
+
+<div class="admin-main">
+  <h1>Edit Theater</h1>
+
+  <form method="post" action="/admin/theaters/update/<%= theater._id %>">
+    <input name="name" value="<%= theater.name %>" required><br>
+    <input name="location" value="<%= theater.location %>" required><br>
+    <input name="totalSeats" value="<%= theater.totalSeats %>" type="number" required><br>
+    <button>Update Theater</button>
+  </form>
+
+</div>
+</div>
+
+</body>
+</html>

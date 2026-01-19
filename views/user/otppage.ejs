@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Verify OTP</title>
+  <link rel="stylesheet" href="/css/user.css">
+</head>
+<body>
+
+<div class="user-main">
+<h1>Verify OTP</h1>
+
+<form method="post" action="/otpverify">
+  <input name="otp" placeholder="Enter OTP" required><br>
+  <input type="hidden" name="userId" value="<%= userId %>">
+  <button class="btn">Verify</button>
+</form>
+
+</div>
+</body>
+</html>

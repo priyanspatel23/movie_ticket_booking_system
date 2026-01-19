@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>
+    <%= movie.title %>
+  </title>
+  <link rel="stylesheet" href="/css/user.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🎬 MovieBook</div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/movies">Movies</a>
+      <a href="/mybookings">My Bookings</a>
+      <a href="/profile">Profile</a>
+      <a href="/logout" style="color: #e50914;">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" style="margin-top: 40px;">
+    <div style="display: flex; gap: 40px; align-items: start; margin-bottom: 40px;">
+      <img src="<%= movie.poster || 'https://via.placeholder.com/300x450?text=No+Poster' %>" alt="<%= movie.title %>"
+        style="width: 300px; height: 450px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+
+      <div>
+        <h1>
+          <%= movie.title %>
+        </h1>
+        <p><b>Genre:</b>
+          <%= movie.genre %>
+        </p>
+        <p><b>Language:</b>
+          <%= movie.language %>
+        </p>
+        <p><b>Duration:</b>
+          <%= movie.duration %> min
+        </p>
+        <p style="margin-top: 20px; color: #ccc; line-height: 1.6;">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore
+          magna aliqua. Ut enim ad minim veniam.
+        </p>
+      </div>
+    </div>
+
+    <h2>Available Shows</h2>
+
+    <% if(shows.length> 0){ %>
+      <% shows.forEach(s=> { %>
+        <div class="movie-card">
+          <p><b>Theater:</b>
+            <%= s.theater.name %>
+          </p>
+          <p><b>Date:</b>
+            <%= new Date(s.showDate).toDateString() %>
+          </p>
+          <p><b>Time:</b>
+            <%= s.showTime %>
+          </p>
+          <p><b>Price:</b> ₹<%= s.price %>
+          </p>
+          <a href="/selectseats/<%= s._id %>" class="btn">Select Seats</a>
+        </div>
+        <% }) %>
+          <% } else { %>
+            <p>No shows available</p>
+            <% } %>
+  </div>
+
+  </div>
+
+</body>
+
+</html>

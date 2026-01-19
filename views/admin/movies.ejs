@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Movies</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <h2>🎬 Admin Panel</h2>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/profile">Profile</a>
+      <a href="/admin/movies" class="active">Movies</a>
+      <a href="/admin/theaters">Theaters</a>
+      <a href="/admin/shows">Shows</a>
+      <a href="/admin/bookings">Bookings</a>
+      <a href="/admin/customers">Customers</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+      <h1>Movies</h1>
+
+      <a href="/admin/movies/add" class="btn-add">➕ Add Movie</a>
+
+      <table>
+        <tr>
+          <th>Title</th>
+          <th>Genre</th>
+          <th>Language</th>
+          <th>Duration</th>
+          <th>Actions</th>
+        </tr>
+
+        <% if(movies.length> 0){ %>
+          <% movies.forEach(m=> { %>
+            <tr>
+              <td>
+                <%= m.title %>
+              </td>
+              <td>
+                <%= m.genre %>
+              </td>
+              <td>
+                <%= m.language %>
+              </td>
+              <td>
+                <%= m.duration %> min
+              </td>
+              <td>
+                <a href="/admin/movies/edit/<%= m._id %>">✏️</a>
+                <a href="/admin/movies/delete/<%= m._id %>" onclick="return confirm('Delete movie?')">🗑</a>
+              </td>
+            </tr>
+            <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="5">No movies found</td>
+                </tr>
+                <% } %>
+      </table>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

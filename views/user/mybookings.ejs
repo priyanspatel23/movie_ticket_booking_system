@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>My Bookings</title>
+  <link rel="stylesheet" href="/css/user.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🎬 MovieBook</div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/movies">Movies</a>
+      <a href="/mybookings" class="active">My Bookings</a>
+      <a href="/profile">Profile</a>
+      <a href="/logout" style="color: #e50914;">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" style="margin-top: 40px;">
+    <h1>My Bookings</h1>
+
+    <% if(bookings.length> 0){ %>
+      <% bookings.forEach(b=> { %>
+        <div class="movie-card" style="margin-bottom: 20px;">
+          <h3>
+            <%= b.show.movie.title %>
+          </h3>
+          <p>Theater: <%= b.show.theater.name %>
+          </p>
+          <p>Seats: <%= b.seats.join(', ') %></p>
+          <p>Amount: ₹<%= b.totalAmount %></p>
+          <p>Status: <%= b.bookingStatus %></p>
+
+          <% if(b.bookingStatus && b.bookingStatus.trim() === 'confirmed'){ %>
+              <a href="/cancelbooking/<%= b._id %>" class="btn">Cancel Booking</a>
+              <% } %>
+        </div>
+        <% }) %>
+          <% } else { %>
+            <p>No bookings yet</p>
+            <% } %>
+
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Theater</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin-wrapper">
+
+<div class="admin-sidebar">
+  <h2>🎬 Admin Panel</h2>
+  <a href="/admin/dashboard">Dashboard</a>
+  <a href="/admin/theaters" class="active">Theaters</a>
+  <a href="/logout">Logout</a>
+</div>
+
+<div class="admin-main">
+  <h1>Add Theater</h1>
+
+  <form method="post" action="/admin/theaters/add">
+    <input name="name" placeholder="Theater Name" required><br>
+    <input name="location" placeholder="Location" required><br>
+    <input name="totalSeats" placeholder="Total Seats" required type="number"><br>
+    <button>Add Theater</button>
+  </form>
+
+</div>
+</div>
+
+</body>
+</html>

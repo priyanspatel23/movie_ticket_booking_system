@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="/css/user.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🎬 MovieBook</div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/movies">Movies</a>
+      <a href="/mybookings">My Bookings</a>
+      <a href="/profile" class="active">Profile</a>
+      <a href="/logout" style="color: #e50914;">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" style="margin-top: 40px;">
+    <h1>My Profile</h1>
+
+    <div class="movie-card">
+      <p><b>Name:</b>
+        <%= user.name %>
+      </p>
+      <p><b>Email:</b>
+        <%= user.email %>
+      </p>
+      <p><b>Phone:</b>
+        <%= user.phone || "N/A" %>
+      </p>
+
+      <div style="margin-top: 20px;">
+        <a href="/editprofile" class="btn">Edit Profile</a>
+        <a href="/changepassword" class="btn" style="background-color: #2a2e3b; margin-left: 10px;">Change Password</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

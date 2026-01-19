@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Add Movie</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <div class="admin-sidebar">
+      <h2>🎬 Admin Panel</h2>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/movies" class="active">Movies</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="admin-main">
+      <h1>Add Movie</h1>
+
+      <form method="post" action="/admin/movies/add" enctype="multipart/form-data">
+        <input name="title" placeholder="Movie Title" required><br>
+        <input name="genre" placeholder="Genre" required><br>
+        <input name="language" placeholder="Language" required><br>
+        <input type="number" name="duration" placeholder="Duration (minutes)" required><br>
+        <label style="color: grey; display: block; margin-bottom: 5px;">Movie Poster</label>
+        <input type="file" name="poster" accept="image/*" required><br>
+        <button>Add Movie</button>
+      </form>
+
+    </div>
+  </div>
+
+</body>
+
+</html>

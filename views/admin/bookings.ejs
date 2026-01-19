@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Bookings</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <div class="admin-sidebar">
+      <h2>🎬 Admin Panel</h2>
+      <a href="/admin/dashboard">Dashboard</a>
+      <a href="/admin/profile">Profile</a>
+      <a href="/admin/movies">Movies</a>
+      <a href="/admin/theaters">Theaters</a>
+      <a href="/admin/shows">Shows</a>
+      <a href="/admin/bookings" class="active">Bookings</a>
+      <a href="/admin/customers">Customers</a>
+      <a href="/logout">Logout</a>
+    </div>
+
+    <div class="admin-main">
+      <h1>All Bookings</h1>
+
+      <table>
+        <tr>
+          <th>User</th>
+          <th>Movie</th>
+          <th>Theater</th>
+          <th>Seats</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+
+        <% if(bookings.length> 0){ %>
+          <% bookings.forEach(b=> { %>
+            <tr>
+              <td>
+                <%= b.user ? b.user.name : 'Unknown/Deleted' %>
+              </td>
+              <td>
+                <%= b.show.movie.title %>
+              </td>
+              <td>
+                <%= b.show.theater.name %>
+              </td>
+              <td>
+                <%= b.seats.join(', ') %></td>
+          <td>₹<%= b.totalAmount %></td>
+          <td><%= b.bookingStatus %></td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="6">No bookings found</td></tr>
+    <% } %>
+  </table>
+</div>
+
+</div>
+</body>
+</html>

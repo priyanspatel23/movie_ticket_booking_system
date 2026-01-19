@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="/css/user.css">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🎬 MovieBook</div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/movies">Movies</a>
+      <a href="/mybookings">My Bookings</a>
+      <a href="/profile" class="active">Profile</a>
+      <a href="/logout" style="color: #e50914;">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <!-- MAIN CONTENT -->
+  <div class="container" style="margin-top: 40px;">
+    <h1 style="text-align: center;">Edit Profile</h1>
+
+    <div class="form-card">
+      <form method="post" action="/editprofile">
+        <div class="form-group">
+          <label>Name</label>
+          <input name="name" value="<%= user.name %>" required placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input name="email" value="<%= user.email %>" required placeholder="Enter your email address">
+        </div>
+
+        <div class="form-group">
+          <label>Phone</label>
+          <input name="phone" value="<%= user.phone %>" placeholder="Enter your phone number">
+        </div>
+
+        <div style="margin-top: 30px; display: flex; gap: 10px;">
+          <button class="btn" style="flex: 1;">Update Profile</button>
+          <a href="/profile" class="btn" style="background-color: #2a2e3b; flex: 1;">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Select Seats</title>
+  <link rel="stylesheet" href="/css/user.css">
+  <style>
+    .seat {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #555;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px;
+      cursor: pointer
+    }
+
+    .seat {
+      width: 35px;
+      height: 35px;
+      border: 1px solid #22c55e;
+      /* Green border */
+      color: #22c55e;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .seat:hover {
+      background-color: rgba(34, 197, 94, 0.1);
+    }
+
+    .seat.selected {
+      background: #22c55e;
+      color: white;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.4);
+    }
+
+    .seat.booked {
+      background: #e5e7eb;
+      /* Light grey */
+      border-color: #d1d5db;
+      color: #9ca3af;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🎬 MovieBook</div>
+    <div class="nav-links">
+      <a href="/home">Home</a>
+      <a href="/movies">Movies</a>
+      <a href="/mybookings">My Bookings</a>
+      <a href="/profile">Profile</a>
+      <a href="/logout" style="color: #e50914;">Logout</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" style="margin-top: 40px;">
+    <h1>Select Seats</h1>
+
+    <form method="post" action="/bookticket">
+      <input type="hidden" name="showId" value="<%= show._id %>">
+
+      <div class="seat-grid-container">
+        <div class="screen-container">
+          <div class="screen"></div>
+          <p class="screen-text">SCREEN THIS WAY</p>
+        </div>
+        <% const totalSeats=show.theater ? show.theater.totalSeats : 100; let seatsGenerated=0; let seatsInRow=16; let
+          rowChar=65; %>
+
+          <% while(seatsGenerated < totalSeats) { let row=String.fromCharCode(rowChar); %>
+            <div class="row" style="display: flex; gap: 8px; justify-content: center; margin-bottom: 8px;">
+              <% for(let i=1; i<=seatsInRow; i++) { if(seatsGenerated>= totalSeats) break;
+                const seat = row + i;
+                const isBooked = (show.bookedSeats && show.bookedSeats.includes(seat));
+                %>
+                <div class="seat <%= isBooked ? 'booked' : '' %>" <% if(!isBooked) { %> onclick="selectSeat(this)" <% }
+                    %>
+                    data-seat="<%= seat %>"
+                      >
+                      <%= seat %>
+                </div>
+                <% seatsGenerated++; } %>
+            </div>
+            <% if (seatsInRow < 22) { seatsInRow +=2; } rowChar++; } %>
+      </div>
+
+      <div id="inputs"></div>
+
+      <!-- Button triggers Modal -->
+      <button type="button" class="btn" onclick="openEmailModal()">Confirm Booking</button>
+    </form>
+
+    <!-- EMAIL MODAL -->
+    <div id="emailModal"
+      style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center;">
+      <div
+        style="background: #111; padding: 30px; border-radius: 10px; border: 1px solid #e50914; width: 90%; max-width: 400px; text-align: center; position: relative;">
+
+        <h2 style="color: #e50914; margin-bottom: 20px;">📧 Receive Ticket</h2>
+        <p style="color: #ccc; margin-bottom: 20px;">Enter the email address where you want to receive the booking
+          confirmation.</p>
+
+        <input type="email" id="modalEmailInput" value="<%= user.email %>" placeholder="Enter your email..."
+          style="padding: 12px; border-radius: 5px; border: 1px solid #555; background: #222; color: #fff; width: 100%; margin-bottom: 20px; font-size: 16px;">
+
+        <div style="display: flex; gap: 10px; justify-content: center;">
+          <button onclick="closeEmailModal()"
+            style="padding: 10px 20px; background: transparent; border: 1px solid #777; color: #ccc; border-radius: 4px; cursor: pointer;">Cancel</button>
+          <button onclick="submitBooking()"
+            style="padding: 10px 20px; background: #e50914; border: none; color: white; border-radius: 4px; cursor: pointer; font-weight: bold;">Send
+            & Confirm</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+
+  <script>
+    let selected = [];
+    function selectSeat(el) {
+      const seat = el.dataset.seat;
+      if (el.classList.contains('selected')) {
+        el.classList.remove('selected');
+        selected = selected.filter(s => s !== seat);
+      } else {
+        el.classList.add('selected');
+        selected.push(seat);
+      }
+      document.getElementById("inputs").innerHTML = "";
+      selected.forEach(s => {
+        let i = document.createElement("input");
+        i.type = "hidden"; i.name = "seats"; i.value = s;
+        document.getElementById("inputs").appendChild(i);
+      })
+    }
+
+    // MODAL LOGIC
+    function openEmailModal() {
+      if (selected.length === 0) {
+        alert("Please select at least one seat!");
+        return;
+      }
+      document.getElementById('emailModal').style.display = 'flex';
+    }
+
+    function closeEmailModal() {
+      document.getElementById('emailModal').style.display = 'none';
+    }
+
+    function submitBooking() {
+      const email = document.getElementById('modalEmailInput').value;
+      if (!email) {
+        alert("Please enter an email address.");
+        return;
+      }
+
+      // Add the email to the main form as a hidden input
+      const inputsDiv = document.getElementById("inputs");
+      let emailInput = document.createElement("input");
+      emailInput.type = "hidden";
+      emailInput.name = "email";
+      emailInput.value = email;
+      inputsDiv.appendChild(emailInput);
+
+      // Submit the form
+      document.querySelector('form[action="/bookticket"]').submit();
+    }
+  </script>
+
+</body>
+
+</html>
