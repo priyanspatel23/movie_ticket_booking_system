@@ -13,11 +13,7 @@ const fixAdmin = async () => {
         const user = await User.findOne({ email });
         if (user) {
             console.log(`Found user ${email}. Updating...`);
-
-            // Update password
             user.password = await bcrypt.hash(newPassword, 10);
-
-            // Update role
             user.role = "admin";
 
             await user.save();

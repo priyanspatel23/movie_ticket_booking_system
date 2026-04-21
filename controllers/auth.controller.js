@@ -1,12 +1,10 @@
 const User = require("../models/usermodel");
 const bcrypt = require("bcrypt");
 
-// Show login page
 const loginPage = (req, res) => {
   res.render("login", { returnTo: req.query.returnTo || "" });
 };
 
-// Login process
 const loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -17,22 +15,18 @@ const loginUser = async (req, res) => {
     const match = await bcrypt.compare(password, user.password);
     if (!match) return res.redirect("/login");
 
-    // User cookie
     res.cookie("user", user._id.toString(), {
       httpOnly: true,
       path: "/",
       maxAge: 24 * 60 * 60 * 1000
     });
 
-    // Check for admin role
-    // Check for admin role
-    // Check strict role if user selected Admin in UI
     const isUIAdmin = req.body.role_selection === 'admin';
     const isDBAdmin = user.role === "admin" || user.isAdmin === true;
 
     if (isUIAdmin && !isDBAdmin) {
       console.log("Login Blocked: User tried to login as Admin but is not Admin in DB.");
-      return res.redirect("/login"); // Or render with error if possible, but redirect for now
+      return res.redirect("/login");
     }
 
     if (isDBAdmin) {
@@ -43,7 +37,6 @@ const loginUser = async (req, res) => {
         maxAge: 24 * 60 * 60 * 1000
       });
 
-      // Redirect admin to dashboard
       const returnTo = req.body.returnTo;
       if (returnTo) {
         return res.redirect(returnTo);
@@ -61,13 +54,10 @@ const loginUser = async (req, res) => {
   }
 };
 
-
-// Show register page
 const registerPage = (req, res) => {
   res.render("register");
 };
 
-// Register User
 const registerUser = async (req, res) => {
   try {
     const { name, email, phone, password, confirmpassword } = req.body;

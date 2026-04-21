@@ -4,14 +4,10 @@ const Booking = require("../models/booking.model");
 const User = require("../models/usermodel");
 const sendTicket = require("../utils/sendTicket");
 
-
-// Welcome Page
-// Welcome Page
 const welcomePage = (req, res) => {
   res.render("welcome");
 };
 
-// Dashboard
 const dashboard = async (req, res) => {
   try {
     const movies = await Movie.find().limit(6);
@@ -28,7 +24,6 @@ const dashboard = async (req, res) => {
   }
 };
 
-// All Movies
 const moviesPage = async (req, res) => {
   try {
     const movies = await Movie.find();
@@ -39,7 +34,6 @@ const moviesPage = async (req, res) => {
   }
 };
 
-// Movie Details
 const movieDetails = async (req, res) => {
   try {
     const movie = await Movie.findById(req.params.id);
@@ -51,7 +45,6 @@ const movieDetails = async (req, res) => {
   }
 };
 
-// Select Seats
 const selectSeats = async (req, res) => {
   try {
     const show = await Show.findById(req.params.id).populate("theater");
@@ -65,10 +58,9 @@ const selectSeats = async (req, res) => {
   }
 };
 
-// Book Ticket
 const bookTicket = async (req, res) => {
   try {
-    const { showId, seats, email } = req.body; // Extract email from form
+    const { showId, seats, email } = req.body;
     const show = await Show.findById(showId).populate("movie").populate("theater");
 
     const seatArray = Array.isArray(seats) ? seats : [seats];
@@ -84,14 +76,12 @@ const bookTicket = async (req, res) => {
 
     await booking.save();
 
-    // Update booked seats in Show
     show.bookedSeats.push(...seatArray);
     await show.save();
 
-    // Send Ticket Email
-    const targetEmail = email || req.user.email; // Use form email or fallback to profile email
+    const targetEmail = email || req.user.email;
     if (targetEmail) {
-      // Use the new sendBookingEmail function from the exported object
+
       try {
         await sendTicket.sendBookingEmail(targetEmail, {
           name: req.user.name,
@@ -108,8 +98,6 @@ const bookTicket = async (req, res) => {
       }
     }
 
-    // SMS Notification removed as per user request (file deleted)
-
     res.redirect("/mybookings");
   } catch (err) {
     console.log(err);
@@ -117,7 +105,6 @@ const bookTicket = async (req, res) => {
   }
 };
 
-// My Bookings
 const myBookings = async (req, res) => {
   try {
     const bookings = await Booking.find({ user: req.user._id })
@@ -135,18 +122,16 @@ const myBookings = async (req, res) => {
   }
 };
 
-// Cancel Booking
 const cancelBooking = async (req, res) => {
   try {
     const booking = await Booking.findById(req.params.id)
       .populate("show")
-      .populate("user"); // Populate User
+      .populate("user");
 
     if (booking.bookingStatus === "cancelled") {
       return res.redirect("/mybookings");
     }
 
-    // Remove seats from Show (Fetch details for email)
     const show = await Show.findById(booking.show._id)
       .populate("movie")
       .populate("theater");
@@ -154,11 +139,9 @@ const cancelBooking = async (req, res) => {
     show.bookedSeats = show.bookedSeats.filter(seat => !booking.seats.includes(seat));
     await show.save();
 
-    // Update Booking Status
     booking.bookingStatus = "cancelled";
     await booking.save();
 
-    // Send Cancellation Email
     if (booking.user && booking.user.email) {
       try {
         await sendTicket.sendCancellationEmail(booking.user.email, {
@@ -186,17 +169,14 @@ const cancelBooking = async (req, res) => {
   }
 };
 
-// Profile
 const profilePage = async (req, res) => {
   res.render("user/profile", { user: req.user });
 };
 
-// Edit Profile Page
 const editProfile = (req, res) => {
   res.render("user/editprofile", { user: req.user });
 };
 
-// Update Profile Logic
 const updateProfile = async (req, res) => {
   try {
     const { name, email, phone } = req.body;
@@ -208,12 +188,10 @@ const updateProfile = async (req, res) => {
   }
 };
 
-// Change Password Page
 const changePasswordPage = (req, res) => {
   res.render("user/changepassword", { user: req.user });
 };
 
-// Update Password Logic
 const updatePassword = async (req, res) => {
   try {
     const { oldpassword, newpassword, confirmpassword } = req.body;
@@ -239,7 +217,6 @@ const updatePassword = async (req, res) => {
   }
 };
 
-// Logout
 const logoutUser = (req, res) => {
   res.clearCookie("user");
   res.clearCookie("admin");

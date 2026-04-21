@@ -5,7 +5,7 @@
   --sidebar-bg: #0f1115;
   --card-bg: #161922;
   --primary-color: #e50914;
-  /* Netflix Red / FilmTix Red */
+  
   --primary-hover: #b20710;
   --text-main: #ffffff;
   --text-muted: #9ca3af;
@@ -25,13 +25,11 @@ a {
   color: inherit;
 }
 
-/* LAYOUT */
 .admin-wrapper {
   display: flex;
   min-height: 100vh;
 }
 
-/* SIDEBAR */
 .admin-sidebar {
   width: 260px;
   background-color: var(--sidebar-bg);
@@ -72,7 +70,6 @@ a {
   box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
 }
 
-/* MAIN CONTENT */
 .admin-main {
   flex: 1;
   margin-left: 260px;
@@ -90,7 +87,6 @@ a {
   margin-bottom: 30px;
 }
 
-/* STATS GRID */
 .admin-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -127,7 +123,6 @@ a {
   letter-spacing: 1px;
 }
 
-/* TABLES */
 .table-container {
   background-color: var(--card-bg);
   border-radius: 12px;
@@ -164,7 +159,6 @@ tr:hover td {
   background-color: rgba(255, 255, 255, 0.02);
 }
 
-/* BUTTONS */
 .btn-add {
   display: inline-block;
   background-color: var(--primary-color);
@@ -190,7 +184,6 @@ tr:hover td {
   font-size: 0.8rem;
 }
 
-/* FORMS */
 form {
   background-color: var(--card-bg);
   padding: 30px;

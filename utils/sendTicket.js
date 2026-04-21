@@ -1,7 +1,6 @@
 const nodemailer = require("nodemailer");
 const path = require("path");
 
-// Transporter setup
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -13,7 +12,6 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-// Generate OTP
 const generateOtp = (length) => {
   let otp = "";
   for (let i = 0; i < length; i++) {
@@ -22,7 +20,6 @@ const generateOtp = (length) => {
   return otp;
 };
 
-// Send OTP Email
 const sendOtpEmail = async (toEmail, otp, name = "User") => {
   try {
     await transporter.sendMail({
@@ -69,7 +66,6 @@ const sendOtpEmail = async (toEmail, otp, name = "User") => {
   }
 };
 
-// Send Booking Email
 const sendBookingEmail = async (toEmail, booking) => {
   try {
     console.log("Sending booking email to:", toEmail);
@@ -126,7 +122,7 @@ const sendBookingEmail = async (toEmail, booking) => {
     };
 
     if (booking.poster) {
-      // Assuming booking.poster is something like "/uploads/image.jpg"
+
       const posterPath = path.join(__dirname, "../public", booking.poster);
       mailOptions.attachments = [{
         filename: "poster.jpg",
@@ -142,7 +138,6 @@ const sendBookingEmail = async (toEmail, booking) => {
   }
 };
 
-// Send Cancellation Email
 const sendCancellationEmail = async (toEmail, data) => {
   try {
     const mailOptions = {
@@ -197,7 +192,7 @@ const sendCancellationEmail = async (toEmail, data) => {
     };
 
     if (data.poster) {
-      // Assuming data.poster is something like "/uploads/image.jpg"
+
       const posterPath = path.join(__dirname, "../public", data.poster);
       mailOptions.attachments = [{
         filename: "poster.jpg",

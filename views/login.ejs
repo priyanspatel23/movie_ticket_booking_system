@@ -12,7 +12,6 @@
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      /* font-family: 'Inter', sans-serif; - Removed as per instruction */
     }
 
     body {
@@ -201,7 +200,7 @@
 
     <form action="/login" method="POST">
       <input type="hidden" name="returnTo" value="<%= returnTo %>">
-      <!-- Hidden input to track role selection if needed, though backend decides based on DB -->
+
       <input type="hidden" name="role_selection" id="role_selection" value="guest">
 
       <div class="form-group">

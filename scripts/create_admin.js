@@ -10,8 +10,6 @@ const createAdmin = async () => {
         const email = "admin@filetix.com";
         const password = "admin";
         const role = "admin";
-
-        // Check if user exists
         const existingUser = await User.findOne({ email });
         if (existingUser) {
             console.log(`User ${email} already exists! Updating to admin...`);
@@ -20,7 +18,6 @@ const createAdmin = async () => {
             await existingUser.save();
             console.log("User updated to Admin successfully.");
         } else {
-            // Create new user
             const hashedPassword = await bcrypt.hash(password, 10);
             const newUser = new User({
                 name: "Super Admin",

@@ -4,15 +4,14 @@ const User = require("../models/usermodel");
 
 const createUser = async () => {
     try {
-        // Connect to DB (Same URI as index.js)
         await mongoose.connect("mongodb://127.0.0.1:27017/movie-booking");
         console.log("Connected to MongoDB.");
 
         const email = "demo@gmail.com";
-        const password = "123"; // Simple password
-        const role = "user";    // Regular User
+        const password = "123"; 
+        const role = "user";    
 
-        // Check if user exists
+        
         const existingUser = await User.findOne({ email });
         if (existingUser) {
             console.log(`User ${email} already exists! Updating password to '123'...`);
@@ -21,7 +20,7 @@ const createUser = async () => {
             await existingUser.save();
             console.log("User updated successfully.");
         } else {
-            // Create new user
+
             const hashedPassword = await bcrypt.hash(password, 10);
             const newUser = new User({
                 name: "Demo User",

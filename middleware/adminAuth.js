@@ -13,7 +13,6 @@ const checkAdmin = async (req, res, next) => {
       return res.redirect('/login');
     }
 
-    // Check role OR isAdmin flag
     if (admin.role !== 'admin' && admin.isAdmin !== true) {
       console.log(`Admin Middleware Rejected: ${admin.email} (Role: ${admin.role}, IsAdmin: ${admin.isAdmin})`);
       res.clearCookie('admin');

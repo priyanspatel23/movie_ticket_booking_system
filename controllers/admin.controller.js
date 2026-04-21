@@ -4,8 +4,6 @@ const Show = require("../models/show.model");
 const Booking = require("../models/booking.model");
 const Screen = require("../models/screen.model");
 
-// Admin Dashboard
-// Admin Dashboard
 const dashboard = async (req, res) => {
   try {
     const movies = await Movie.countDocuments();
@@ -48,7 +46,6 @@ const dashboard = async (req, res) => {
   }
 };
 
-// Movies
 const movies = async (req, res) => {
   try {
     const movies = await Movie.find();
@@ -59,12 +56,10 @@ const movies = async (req, res) => {
   }
 };
 
-// Add Movie (Page)
 const addMovie = (req, res) => {
   res.render("admin/addmovie", { user: req.user });
 };
 
-// Add Movie (Logic)
 const saveMovie = async (req, res) => {
   try {
     console.log("--- SAVE MOVIE ATTEMPT ---");
@@ -90,7 +85,6 @@ const editMovie = (req, res) => {
   res.render("admin/editmovie");
 };
 
-// Theaters
 const theaters = async (req, res) => {
   try {
     const theaters = await Theater.find();
@@ -101,12 +95,10 @@ const theaters = async (req, res) => {
   }
 };
 
-// Add Theater (Page)
 const addTheater = (req, res) => {
   res.render("admin/addtheater", { user: req.user });
 };
 
-// Add Theater (Logic)
 const saveTheater = async (req, res) => {
   try {
     const theater = new Theater(req.body);
@@ -122,7 +114,6 @@ const editTheater = (req, res) => {
   res.render("admin/edittheater");
 };
 
-// Screens
 const screens = async (req, res) => {
   try {
     const screens = await Screen.find().populate("theater");
@@ -133,7 +124,6 @@ const screens = async (req, res) => {
   }
 };
 
-// Add Screen (Page)
 const addScreen = async (req, res) => {
   try {
     const theaters = await Theater.find();
@@ -144,7 +134,6 @@ const addScreen = async (req, res) => {
   }
 };
 
-// Add Screen (Logic)
 const saveScreen = async (req, res) => {
   try {
     const screen = new Screen(req.body);
@@ -156,7 +145,6 @@ const saveScreen = async (req, res) => {
   }
 };
 
-// Shows
 const shows = async (req, res) => {
   try {
     const shows = await Show.find().populate("movie").populate("theater");
@@ -169,7 +157,6 @@ const shows = async (req, res) => {
   }
 };
 
-// Add Show (Logic)
 const addShow = async (req, res) => {
   try {
     const show = new Show(req.body);
@@ -181,7 +168,6 @@ const addShow = async (req, res) => {
   }
 };
 
-// Bookings
 const bookings = async (req, res) => {
   try {
     const bookings = await Booking.find().populate("user").populate("show");
@@ -192,7 +178,6 @@ const bookings = async (req, res) => {
   }
 };
 
-// Customers
 const customers = async (req, res) => {
   try {
     const customers = await require("../models/usermodel").find({ role: "user" });
@@ -202,12 +187,11 @@ const customers = async (req, res) => {
     res.render("admin/customers", { customers: [], user: req.user });
   }
 };
-// Profile Page
+
 const profile = (req, res) => {
   res.render("admin/profile", { user: req.user });
 };
 
-// Update Profile Logic
 const updateProfile = async (req, res) => {
   try {
     console.log("--- ADMIN PROFILE UPDATE ---");
